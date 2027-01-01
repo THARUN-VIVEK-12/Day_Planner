@@ -45,6 +45,31 @@ button:active{transform:scale(.93)}.nav-item{transition:transform .2s,background
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .diary-page{width:100%;min-height:280px;resize:vertical;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--text);font:15px/32px 'DM Sans',sans-serif;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px) local,var(--surface2)}
 .road{list-style:none;margin:18px 0;padding:0 0 0 22px;border-left:3px solid var(--accent)}.road li{position:relative;margin-bottom:14px;display:grid;gap:3px;justify-items:start;animation:fx-in .6s both}.road li::before{content:'';position:absolute;left:-31px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}.road li.done::before{background:var(--green);border-color:var(--green);box-shadow:0 0 12px var(--green)}.road button{background:none;padding:0;font-weight:700;text-align:left}.road small{color:var(--muted)}.road-win{font-weight:800;color:var(--accent)}
+
+/* fit all screen sizes */
+img,svg,canvas,video{max-width:100%}
+.main,.content,.panel,.content>*,.dashboard-grid>*,.analytics-grid>*{min-width:0}
+.content{width:100%;padding-bottom:90px}
+.panel{overflow-wrap:anywhere}
+.panel-head,.toolbar,.settings-row,.theme-options,.modal-actions{flex-wrap:wrap}
+.sidebar{overflow-y:auto}
+.sidebar>*{flex-shrink:0}
+.modal{max-width:calc(100vw - 24px);max-height:90vh;max-height:90dvh;overflow-y:auto}
+@media(max-width:780px){
+ .sidebar{min-height:0;z-index:30}
+ .topbar{gap:8px;padding:0 10px}
+ .top-actions{flex:1;min-width:0;justify-content:flex-end}
+ .topbar .searchbox{width:auto;flex:1;min-width:0}
+ .searchbox input{width:100%;min-width:0}
+ input,select,textarea{font-size:16px!important;max-width:100%}
+ .page-head{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:480px){
+ .live-clock,.theme-mini{display:none}
+ .content{padding-left:10px;padding-right:10px}
+ .cal-event{overflow:hidden;white-space:nowrap}
+ .cal-cell{min-width:0;padding:2px}
+}
 </style>
 </head>
 <body>
@@ -313,4 +338,5 @@ window.addEventListener('online',sync);
 })();
 </script>
 
+<script>document.getElementById('sidebar').addEventListener('click',e=>{if(e.target.closest('.nav-item'))e.currentTarget.classList.remove('open')});document.querySelector('.main').addEventListener('click',e=>{if(!e.target.closest('#mobileMenu'))document.getElementById('sidebar').classList.remove('open')});</script>
 </body></html>
